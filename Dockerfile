@@ -1,5 +1,5 @@
 # Base images are pinned to exact builds; Dependabot opens a pull request when newer ones come out.
-FROM eclipse-temurin:17-jdk@sha256:5465815640e10433422217335e15a523a3e57021a1f2ae0fc3849380d237979f AS build
+FROM eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY src src
 RUN ./mvnw clean package -DskipTests
 
 
-FROM eclipse-temurin:17-jre@sha256:0b6521287f850ec1c4b31c9074c5a1ae1d67c5922c3fefd21065c7c32e244d4a
+FROM eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
 
 # Run as an unprivileged user so a compromised app cannot modify the system.
 RUN groupadd --system app && useradd --system --gid app --home-dir /app --no-create-home app
